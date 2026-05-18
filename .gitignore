@@ -8,3 +8,4 @@ build/
 locators.json
 allure-results/
 performance/
+config.properties
