@@ -6,3 +6,5 @@ build/
 *.log
 .env
 locators.json
+allure-results/
+performance/
