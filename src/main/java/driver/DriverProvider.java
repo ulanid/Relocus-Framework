@@ -14,7 +14,7 @@ import java.util.Map;
 
 public class DriverProvider {
 
-    static WebDriver driver;
+    public static WebDriver driver;
     private static WebDriverWait wait;
 
     public static WebDriver getDriver() {
@@ -46,7 +46,6 @@ public class DriverProvider {
                 driver = new ChromeDriver(options);
                 break;
             }
-
 
             case "edge": {
                 WebDriverManager.edgedriver().setup();
