@@ -1,0 +1,5 @@
+browser=chrome
+use_ai=false
+mongodb_uri=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?appName=<app>
+mongodb_database=<database>
+base_url=http://localhost:3000/
