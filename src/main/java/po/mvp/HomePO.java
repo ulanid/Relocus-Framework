@@ -46,11 +46,14 @@ public class HomePO {
 
     public void logout() {
         String currentUrl = getDriver().getCurrentUrl();
-        boolean isOnLoginPage = currentUrl.contains("login") ||
-                !currentUrl.contains("profile") && !currentUrl.contains("main") &&
-                        !currentUrl.contains("admin") && !currentUrl.contains("constructor");
+        boolean isAuthenticated = currentUrl.contains("profile") ||
+                currentUrl.contains("main") ||
+                currentUrl.contains("admin") ||
+                currentUrl.contains("constructor") ||
+                currentUrl.contains("test") ||
+                currentUrl.contains("results");
 
-        if (isOnLoginPage) {
+        if (!isAuthenticated) {
             System.out.println("Logout skipped: not on authenticated page");
             return;
         }

@@ -1,6 +1,7 @@
 package po.mvp;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -17,7 +18,9 @@ import static driver.DriverProvider.getDriver;
 public class LoginPO {
 
     public LoginPO() {
-        getDriver().get(PropertyReader.getProperty("base_url"));
+        getDriver().get(PropertyReader.getProperty("base_url") + "login");
+        ((JavascriptExecutor) getDriver()).executeScript("localStorage.clear();");
+        getDriver().navigate().refresh();
         PageFactory.initElements(new Decorator(getDriver()), this);
     }
 
